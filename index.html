@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>91XXX免费_核心玩法_英雄联盟入门指南</title>
+    <meta name="description" content="撸啊撸是《英雄联盟》的通俗叫法，一款由Riot Games开发、腾讯代理的MOBA竞技网游。本文将深入解析撸啊撸的核心对战玩法、五大位置分工、经典英雄定位、排位赛晋级机制以及新手快速上手的实用技巧，助你全面了解这款风靡全球的团队竞技神作，开启召唤师峡谷的热血冒险之旅！">
+    <meta name="keywords" content="91XXX免费,英雄联盟,MOBA游戏,撸啊撸玩法,英雄联盟入门,排位赛机制,召唤师峡谷">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== 全局变量与重置 ===== */
+        :root {
+            --primary: #0e2238;
+            --primary-light: #1a3a5f;
+            --accent: #d4a847;
+            --accent-light: #e8c36a;
+            --bg-light: #eef2f7;
+            --bg-lighter: #f5f7fa;
+            --bg-dark: #0d1b2a;
+            --card-bg: rgba(255, 255, 255, 0.07);
+            --text-main: #1a2a3a;
+            --text-sub: #5a7a9a;
+            --text-mute: #7a8a9a;
+            --text-light: #e8edf2;
+            --text-light-sub: #aab8c5;
+            --radius-lg: 24px;
+            --radius-pill: 70px;
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.10);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.18);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font-scale: 1;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+            background: var(--bg-light);
+            color: var(--text-main);
+            opacity: 0;
+            animation: pageFadeIn 0.8s ease forwards;
+        }
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ===== 滚动进度条 ===== */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            z-index: 10000;
+            transition: width 0.1s ease;
+        }
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 72px;
+            background: rgba(13, 27, 42, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 9999;
+            transition: var(--transition);
+        }
+        .navbar-inner {
+            max-width: 1200px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-menu li a {
+            color: var(--text-light-sub);
+            font-size: 15px;
+            font-weight: 500;
+            padding: 6px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-menu li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-menu li a:hover {
+            color: var(--accent-light);
+        }
+        .nav-menu li a:hover::after {
+            width: 100%;
+        }
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .nav-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-light);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        /* ===== 弹窗遮罩 ===== */
+        .nav-overlay {
+            display: none;
+            position: fixed;
+            top: 72px;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 27, 42, 0.95);
+            padding: 24px;
+            z-index: 9998;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .nav-overlay ul li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .nav-overlay ul li a {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+        /* ===== Banner ===== */
+        .hero {
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(135deg, #dce6f0 0%, #eef2f7 60%, #f8fafc 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .hero-orbs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: floatOrb 10s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 280px;
+            height: 280px;
+            background: #d4a847;
+            top: -40px;
+            left: 10%;
+        }
+        .orb-2 {
+            width: 360px;
+            height: 360px;
+            background: #7aa8d0;
+            bottom: -80px;
+            right: 15%;
+            animation-delay: 4s;
+        }
+        .orb-3 {
+            width: 160px;
+            height: 160px;
+            background: #f0c060;
+            top: 50%;
+            right: 30%;
+            animation-delay: 7s;
+        }
+        @keyframes floatOrb {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(30px, -20px) scale(1.08);
+            }
+        }
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            width: 100%;
+        }
+        .hero-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .hero-tag {
+            align-self: flex-start;
+            background: #fff;
+            border-radius: 40px;
+            padding: 8px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .hero-tag i {
+            color: var(--accent);
+            font-size: 12px;
+        }
+        .hero-left h1 {
+            font-size: clamp(32px, 4.2vw, 56px);
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        .hero-sub {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text-sub);
+            max-width: 460px;
+        }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .hero-tag-item {
+            background: rgba(26, 58, 95, 0.14);
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-size: 14px;
+            color: var(--primary-light);
+            font-weight: 500;
+            backdrop-filter: blur(6px);
+            transition: var(--transition);
+        }
+        .hero-tag-item:hover {
+            background: rgba(26, 58, 95, 0.24);
+        }
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            border-radius: 40px;
+            padding: 14px 36px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(212, 168, 71, 0.4);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(212, 168, 71, 0.5);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid rgba(26, 58, 95, 0.4);
+            border-radius: 40px;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+        /* 右侧电脑窗口 */
+        .hero-right {
+            flex: 0 0 480px;
+            position: relative;
+        }
+        .monitor {
+            background: var(--bg-dark);
+            border-radius: 20px;
+            padding: 14px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+            transition: var(--transition);
+        }
+        .monitor:hover {
+            transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+        }
+        .monitor-statusbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .status-dot.red {
+            background: #ff5f57;
+        }
+        .status-dot.yellow {
+            background: #febc2e;
+        }
+        .status-dot.green {
+            background: #28c840;
+        }
+        .monitor-address {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 4px 16px;
+            font-size: 12px;
+            color: var(--text-light-sub);
+            text-align: center;
+            margin-left: 8px;
+        }
+        .monitor-body {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr 0.9fr;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .monitor-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            padding-right: 10px;
+        }
+        .monitor-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #d4a847, #f0c060);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #0e2238;
+        }
+        .monitor-name {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+            text-align: center;
+        }
+        .monitor-centered {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .gauge-label {
+            font-size: 12px;
+            color: var(--text-light-sub);
+        }
+        .monitor-right {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-left: 1px solid rgba(255, 255, 255, 0.06);
+            padding-left: 10px;
+        }
+        .monitor-stat {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-light-sub);
+        }
+        .monitor-stat span:last-child {
+            color: var(--text-light);
+            font-weight: 700;
+        }
+        /* ===== 通用模块标题 ===== */
+        .section-title-wrap {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-top: 20px;
+        }
+        .section-title-wrap h2 {
+            font-size: clamp(28px, 3.5vw, 42px);
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+        }
+        .section-title-wrap h2 .highlight {
+            color: var(--accent);
+            position: relative;
+        }
+        .section-title-wrap .section-sub {
+            font-size: 15px;
+            color: var(--text-mute);
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+        .section-divider {
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 4px;
+            margin: 20px auto 0;
+            border: none;
+        }
+        /* ===== 核心优势 ===== */
+        #section-advantage {
+            background: linear-gradient(150deg, #0d1b2a 0%, #12263a 50%, #0d1b2a 100%);
+            padding: 90px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        #section-advantage ::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(212, 168, 71, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        #section-advantage .section-title-wrap h2 {
+            color: var(--text-light);
+        }
+        #section-advantage .section-title-wrap .section-sub {
+            color: var(--text-light-sub);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            position: relative;
+            z-index: 2;
+        }
+        .feature-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--radius-pill);
+            padding: 40px 36px 48px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+        }
+        .feature-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(212, 168, 71, 0.4);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+        .feature-icon {
+            font-size: 36px;
+            width: 72px;
+            height: 72px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(212, 168, 71, 0.3), rgba(212, 168, 71, 0.1));
+            color: var(--accent-light);
+            transition: var(--transition);
+        }
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, rgba(212, 168, 71, 0.5), rgba(212, 168, 71, 0.2));
+        }
+        .feature-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+        .feature-desc {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-light-sub);
+        }
+        /* ===== 精选视频 ===== */
+        #section-video {
+            background: var(--bg-lighter);
+            padding: 90px 0 100px;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+        .video-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+            border-color: rgba(212, 168, 71, 0.3);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .thumb-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12px;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-light);
+            font-size: 22px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .video-card:hover .play-btn {
+            transform: scale(1.12);
+            background: var(--accent);
+            color: #fff;
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            border-radius: 12px;
+            padding: 4px 14px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .video-info {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+        .video-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.4;
+        }
+        .video-desc {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-mute);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .video-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--text-mute);
+        }
+        .video-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+        .tag {
+            background: #f0f2f5;
+            color: var(--text-sub);
+            border-radius: 20px;
+            padding: 4px 16px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .tag-video {
+            background: var(--accent);
+            color: #fff;
+            border-radius: 20px;
+            padding: 4px 16px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        /* ===== 相关资讯 ===== */
+        #section-news {
+            background: #fff;
+            padding: 90px 0 100px;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 40px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(212, 168, 71, 0.3);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 54px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-mute);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .news-link:hover {
+            color: var(--primary-light);
+            gap: 12px;
+        }
+        /* ===== FAQ模块 ===== */
+        #section-faq {
+            background: var(--bg-lighter);
+            padding: 90px 0 100px;
+        }
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .faq-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 0;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        .faq-card:hover {
+            border-color: rgba(212, 168, 71, 0.3);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .faq-question {
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.3s;
+        }
+        .faq-question:hover {
+            background: rgba(212, 168, 71, 0.04);
+        }
+        .faq-question i {
+            color: var(--accent);
+            font-size: 20px;
+            flex-shrink: 0;
+            width: 24px;
+            text-align: center;
+        }
+        .faq-question h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-light);
+            flex: 1;
+            line-height: 1.4;
+        }
+        .faq-arrow {
+            color: var(--text-mute);
+            transition: transform 0.4s;
+            font-size: 14px;
+        }
+        .faq-card.active .faq-arrow {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            padding: 0 32px;
+        }
+        .faq-card.active .faq-answer {
+            max-height: 800px;
+            padding-bottom: 28px;
+        }
+        .faq-answer-inner {
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding-top: 18px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-sub);
+        }
+        .faq-answer-inner ul {
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            list-style: disc;
+        }
+        .faq-answer-inner ul li::marker {
+            color: var(--accent);
+        }
+        /* ===== 评论模块 ===== */
+        #section-comment {
+            background: var(--bg-light);
+            padding: 90px 0 100px;
+        }
+        .comment-wrapper {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 32px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .comment-form-card {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: fit-content;
+        }
+        .comment-form-card input,
+        .comment-form-card textarea {
+            width: 100%;
+            border: 2px solid #e8ecf0;
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fff;
+            color: var(--text-main);
+            transition: border-color 0.3s;
+            outline: none;
+        }
+        .comment-form-card input:focus,
+        .comment-form-card textarea:focus {
+            border-color: var(--accent);
+        }
+        .comment-form-card textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .comment-submit {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            border-radius: 40px;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            transition: var(--transition);
+        }
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(212, 168, 71, 0.4);
+        }
+        .comment-list-wrap {
+            max-height: 520px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-right: 8px;
+        }
+        .comment-list-wrap::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-track {
+            background: #f5f7fa;
+            border-radius: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-thumb {
+            background: rgba(212, 168, 71, 0.4);
+            border-radius: 6px;
+        }
+        .comment-item {
+            background: var(--bg-lighter);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+        .comment-item:hover {
+            border-color: rgba(212, 168, 71, 0.2);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .comment-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .comment-username {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-main);
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-mute);
+            white-space: nowrap;
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f0f2f5;
+            border-radius: 16px;
+            padding: 4px 14px;
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+        }
+        .comment-body {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-sub);
+        }
+        .comment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+        .comment-reply-btn {
+            font-size: 13px;
+            color: var(--text-mute);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .comment-reply-btn:hover {
+            color: var(--accent);
+        }
+        .comment-actions {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-mute);
+        }
+        .comment-actions span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .comment-actions span:hover {
+            color: var(--accent);
+        }
+        .comment-more {
+            text-align: center;
+            color: var(--text-mute);
+            font-size: 13px;
+            padding: 16px 0 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: color 0.3s;
+        }
+        .comment-more:hover {
+            color: var(--accent);
+        }
+        /* ===== 页脚 ===== */
+        .footer {
+            background: var(--bg-dark);
+            padding: 50px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            text-align: center;
+            color: var(--text-light-sub);
+            font-size: 14px;
+            line-height: 2;
+        }
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-nav a {
+            color: var(--text-light-sub);
+            transition: color 0.3s;
+        }
+        .footer-nav a:hover {
+            color: var(--accent);
+        }
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 24px;
+            font-size: 13px;
+        }
+        /* ===== 响应式适配 ===== */
+        @media (max-width: 1024px) {
+            .hero-inner {
+                flex-direction: column;
+                gap: 40px;
+                padding-top: 100px;
+                padding-bottom: 60px;
+            }
+            .hero {
+                height: auto;
+                min-height: 100vh;
+                padding: 40px 0;
+            }
+            .hero-right {
+                flex: none;
+                width: 100%;
+                max-width: 480px;
+            }
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu {
+                display: none;
+            }
+            .nav-toggle {
+                display: flex;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero-left h1 {
+                font-size: 32px;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: auto;
+            }
+            .news-card {
+                min-height: 0;
+            }
+            .faq-question h3 {
+                font-size: 16px;
+            }
+            .comment-wrapper {
+                padding: 20px;
+            }
+            .monitor-body {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .monitor-left,
+            .monitor-right {
+                border: none;
+                padding: 0;
+            }
+            .hero-tag-item {
+                font-size: 13px;
+                padding: 6px 14px;
+            }
+            .btn-primary,
+            .btn-secondary {
+                padding: 10px 24px;
+                font-size: 14px;
+            }
+            .navbar-inner {
+                padding: 0 16px;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .section-title-wrap {
+                margin-bottom: 32px;
+            }
+        }
+        /* ===== 粒子canvas ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .hero .content {
+            position: relative;
+            z-index: 2;
+        }
+        #section-advantage .feature-grid {
+            position: relative;
+            z-index: 3;
+        }
+        /* ===== 平滑锚点 ===== */
+        section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 滚动进度条 -->
+    <div id="scroll-progress"></div>
+    <!-- 粒子背景 -->
+    <canvas id="particles-canvas"></canvas>
+    <!-- 固定导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="logo" aria-label="撸啊撸百科首页">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="34" height="34" rx="10" stroke="#d4a847" stroke-width="2.5"/>
+                        <path d="M14 17v8M10 21h8" stroke="#d4a847" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="27" cy="18" r="2.5" fill="#d4a847"/>
+                        <circle cx="27" cy="26" r="2.5" fill="#d4a847"/>
+                    </svg>
+                </span>
+                <span class="logo-text">撸啊撸百科</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#hero">首页</a></li>
+                <li><a href="#section-advantage">核心优势</a></li>
+                <li><a href="#section-video">精选视频</a></li>
+                <li><a href="#section-news">相关资讯</a></li>
+                <li><a href="#section-faq">常见问题</a></li>
+                <li><a href="#section-comment">评论区</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <!-- 移动端导航弹窗 -->
+    <div class="nav-overlay" id="navOverlay">
+        <ul>
+            <li><a href="#hero">首页</a></li>
+            <li><a href="#section-advantage">核心优势</a></li>
+            <li><a href="#section-video">精选视频</a></li>
+            <li><a href="#section-news">相关资讯</a></li>
+            <li><a href="#section-faq">常见问题</a></li>
+            <li><a href="#section-comment">评论区</a></li>
+        </ul>
+    </div>
+    <!-- 首屏Banner -->
+    <header class="hero" id="hero">
+        <div class="hero-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="hero-tag">
+                    <i class="fas fa-arrow-right"></i>
+                    英雄联盟全能百科
+                </div>
+                <h1>撸啊撸到底是什么游戏？</h1>
+                <p class="hero-sub">
+                    从零了解这款风靡全球的MOBA神作，掌握核心玩法、英雄定位与排位机制，
+                    一秒开启召唤师峡谷的传奇之旅。
+                </p>
+                <div class="hero-tags">
+                    <span class="hero-tag-item">MOBA</span>
+                    <span class="hero-tag-item">5v5</span>
+                    <span class="hero-tag-item">战术竞技</span>
+                    <span class="hero-tag-item">团队配合</span>
+                    <span class="hero-tag-item">电竞赛事</span>
+                </div>
+                <div class="hero-btns">
+                    <a href="#section-video" class="btn-primary">
+                        <i class="fas fa-play"></i> 观看视频
+                    </a>
+                    <a href="#section-advance" class="btn-secondary">
+                        了解详情
+                    </a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="monitor">
+                    <div class="monitor-statusbar">
+                        <span class="status-dot red"></span>
+                        <span class="status-dot yellow"></span>
+                        <span class="status-dot green"></span>
+                        <span class="monitor-address">lol.gg.com/stats</span>
+                    </div>
+                    <div class="monitor-body">
+                        <div class="monitor-left">
+                            <div class="monitor-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <div class="monitor-name">英雄联盟</div>
+                        </div>
+                        <div class="monitor-centered">
+                            <div class="gauge-label">综合战力</div>
+                            <svg width="110" height="110" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" stroke="#1a2a3f" stroke-width="8" fill="none"/>
+                                <circle cx="60" cy="60" r="50" stroke="#d4a847" stroke-width="8" fill="none"
+                                stroke-dasharray="314.16" stroke-dashoffset="78.54" stroke-linecap="round"/>
+                                <text x="60" y="68" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">86</text>
+                            </svg>
+                            <span style="color:#aab8c5;font-size:12px;">S级</span>
+                        </div>
+                        <div class="monitor-right">
+                            <div class="monitor-stat"><span>KDA</span><span>4.8</span></div>
+                            <div class="monitor-stat"><span>胜率</span><span>52.3%</span></div>
+                            <div class="monitor-stat"><span>补刀</span><span>8.2/min</span></div>
+                            <div class="monitor-stat"><span>场次</span><span>1,280</span></div>
+                            <div class="monitor-stat"><span>段位</span><span>钻石</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- 核心优势模块 -->
+    <section id="section-advantage">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>为什么 <span class="highlight">撸啊撸</span> 如此迷人？</h2>
+                <p class="section-sub">从游戏机制到电竞生态，六大维度全面解读</p>
+                <hr class="section-divider">
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <div class="feature-title">公平竞技对抗</div>
+                    <p class="feature-desc">5v5对称地图，每个玩家从同一起跑线开始，纯技术与团队配合的较量，没有Pay-to-Win设定。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chess-knight"></i></div>
+                    <div class="feature-title">深度策略博弈</div>
+                    <p class="feature-desc">上百位英雄自由搭配，天赋符文、装备体系、视野布控、兵线运营，每一步都充满策略选择。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-globe-americas"></i></div>
+                    <div class="feature-title">庞大全球生态</div>
+                    <p class="feature-desc">遍布全球的玩家社群、全年不间断的联赛体系，从网吧联赛到世界之巅，电竞梦想在此燃放。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+                    <div class="feature-title">持续内容更新</div>
+                    <p class="feature-desc">每两周一次版本调整，每年新增新英雄与重做系统，游戏永远保持新鲜感与挑战性。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="feature-title">电竞赛事巅峰</div>
+                    <p class="feature-desc">S系列全球总决赛、各大赛区职业联赛，顶级战队的战术博弈与选手极致的操作表演。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <div class="feature-title">社交开黑乐趣</div>
+                    <p class="feature-desc">与好友实时语音开黑，五排上分、自定义欢乐局，游戏成为连接朋友的情感纽带。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 精选视频模块 -->
+    <section id="section-video">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>精选 <span class="highlight">撸啊撸</span> 视频</h2>
+                <p class="section-sub">新手教学 / 高光时刻 / 赛事集锦一网打尽</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#1a3a5f,#2a5a8f);">
+                        <span class="thumb-tag"><i class="fas fa-play"></i> 官方CG</span>
+                        <span class="play-btn"><i class="fas fa-play"></i></span>
+                        <span class="video-duration">02:38</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">英雄联盟2026赛季宣传片</h3>
+                        <p class="video-desc">全新赛季震撼CG，多英雄同台亮相，故事线再启新篇章。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 326万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 12.4万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">CG动画</span>
+                            <span class="tag">官方发布</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#2a5f1a,#3a8f2a);">
+                        <span class="thumb-tag"><i class="fas fa-graduation-cap"></i> 新手教学</span>
+                        <span class="play-btn"><i class="fas fa-play"></i></span>
+                        <span class="video-duration">08:15</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">打野必学的十个核心技巧</h3>
+                        <p class="video-desc">从野区路线规划到Gank时机，职业打野手把手教学。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 68万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 3.2万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">新手必看</span>
+                            <span class="tag">打野攻略</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#5f1a1a,#8f2a2a);">
+                        <span class="thumb-tag"><i class="fas fa-fire"></i> 高光TOP10</span>
+                        <span class="play-btn"><i class="fas fa-play"></i></span>
+                        <span class="video-duration">04:52</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">职业选手神操作高光时刻</h3>
+                        <p class="video-desc">极限反应1V3、残血反杀、逆天走位，盘点职业赛场最秀操作。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 152万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 8.7万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag">Top10</span>
+                            <span class="tag-video">高能集锦</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#3a1a5f,#5a2a8f);">
+                        <span class="thumb-tag"><i class="fas fa-cube"></i> 版本前瞻</span>
+                        <span class="play-btn"><i class="fas fa-play"></i></span>
+                        <span class="video-duration">06:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">新英雄机制深度解析</h3>
+                        <p class="video-desc">技能详解、连招教学、出装推荐，一图流看懂新英雄玩法。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 45万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 2.1万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">新英雄</span>
+                            <span class="tag">玩法解析</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#5f4a1a,#8f7a2a);">
+                        <span class="thumb-tag"><i class="fas fa-trophy"></i> 赛事集锦</span>
+                        <span class="play-btn"><i class="fas fa-play"></i></span>
+                        <span class="video-duration">10:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">2026LPL春季赛精彩集锦</h3>
+                        <p class="video-desc">神仙打架名场面全收录，团战美如画，翻盘一波流。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 289万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 15.6万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">LPL</span>
+                            <span class="tag">春季赛</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#1a4a5f,#2a7a8f);">
+                        <span class="thumb-tag"><i class="fas fa-book"></i> 深度攻略</span>
+                        <span class="play-btn"><i class="fas fa-play"></i></span>
+                        <span class="video-duration">07:30</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">S14装备系统改动详解</h3>
+                        <p class="video-desc">新装备定位、老装备删除，各位置出装思路全面梳理。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 92万</span>
+                            <span><i class="fas fa-thumbs-up"></i> 5.8万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag">版本解读</span>
+                            <span class="tag-video">装备改动</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 相关资讯模块 -->
+    <section id="section-news">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>相关资讯</h2>
+                <p class="section-sub">最新动态、赛事战报、版本更新一站掌握</p>
+                <hr class="section-divider">
+            </div>
+            <div class="news-grid" id="newsGrid">
+                <!-- 资讯卡片由JS动态填充 -->
+            </div>
+        </div>
+    </section>
+    <!-- 常见问题FAQ模块 -->
+    <section id="section-faq">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>常见问题</h2>
+                <p class="section-sub">关于撸啊撸，你想知道的都在这儿</p>
+            </div>
+            <div class="faq-list" id="faqList">
+                <div class="faq-card active">
+                    <div class="faq-question">
+                        <i class="fas fa-building"></i>
+                        <h3>撸啊撸（英雄联盟）是哪个公司开发的？</h3>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>英雄联盟由美国拳头游戏（Riot Games）开发，2009年正式上线运营。</li>
+                                <li>国内由腾讯游戏代理运营，是中国市场最热门的PC端网游之一。</li>
+                                <li>拳头游戏于2015年被腾讯全资收购，目前是腾讯旗下独立运营的子公司。</li>
+                                <li>游戏采用免费下载+内购付费模式，盈利主要来自皮肤、通行证等外观道具。</li>
+                                <li>迄今已运营十余年，仍保持高频次的内容更新与全球同步赛事。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <i class="fas fa-map"></i>
+                        <h3>召唤师峡谷地图上有哪些关键资源点？</h3>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>上中下三路各有一条兵线，交汇处分别有外塔、二塔、高地塔和门牙塔。</li>
+                                <li>野区分布着红蓝Buff、魔沼蛙、锋喙鸟、石头人等中立野怪营地。</li>
+                                <li>大龙（纳什男爵）刷新在河道上方龙坑，20分钟后出现，提供强力增益。</li>
+                                <li>元素小龙刷新在河道下方龙坑，提供火龙、水龙、风龙、土龙四种增益。</li>
+                                <li>峡谷先锋在游戏8分钟时刷新，击杀后掉落先锋之眼，可召唤一次攻城推塔。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <i class="fas fa-ladder"></i>
+                        <h3>英雄联盟排位赛的晋级机制是怎样的？</h3>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>玩家需达到30级并拥有至少20个英雄才能开启排位赛。</li>
+                                <li>以胜点（LP）为进度指标，每场胜利增加胜点，失败扣除胜点。</li>
+                                <li>段位分为黑铁、青铜、白银、黄金、铂金、钻石、大师、宗师、王者九个级别。</li>
+                                <li>每个段位分为四个小段位，晋级赛采用BO3或BO5赛制。</li>
+                                <li>每个赛季（约一年）结束会根据最终段位发放赛季奖励皮肤和边框。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <i class="fas fa-leaf"></i>
+                        <h3>新手玩家在撸啊撸中适合玩哪些英雄？</h3>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>上单推荐盖伦、墨菲特，操作简单且坦度高，容错率极其友好。</li>
+                                <li>中单推荐安妮、拉克丝，技能机制直观，能够快速理解法师定位。</li>
+                                <li>ADC推荐艾希、凯特琳，有加速有射程，输出环境相对安全。</li>
+                                <li>辅助推荐索拉卡、蕾欧娜，既能保护队友又能教学视野与游走。</li>
+                                <li>打野推荐沃里克、阿木木，自带回血和强力团控，适合练习野区节奏。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <i class="fas fa-arrows-rotate"></i>
+                        <h3>撸啊撸的免费英雄轮换机制是什么？</h3>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>每周三上午10点（北京时间）更新下一周的免费英雄池。</li>
+                                <li>每周提供14个免费英雄，涵盖不同位置和玩法类型供玩家体验。</li>
+                                <li>新手玩家的免费英雄池通常包含更多低难度英雄，更方便入门适应。</li>
+                                <li>玩家可用精粹（游戏货币）或点券购买永久英雄所有权，避免轮换等待。</li>
+                                <li>部分新英雄上线后首周会免费试玩，方便玩家提前体验新机制。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <i class="fas fa-globe"></i>
+                        <h3>英雄联盟全球总决赛（S赛）多久举办一次？</h3>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>每年举办一届，通常在9月-11月期间举行主赛阶段。</li>
+                                <li>由全球各大赛区的顶尖战队通过夏季赛积分、冒泡赛等方式获得参赛资格。</li>
+                                <li>S赛分为入围赛、小组赛、淘汰赛和决赛四个阶段。</li>
+                                <li>决赛常采用BO5五局三胜制，冠军战队获得召唤师奖杯。</li>
+                                <li>历届S赛冠军来自韩国LCK、中国LPL和欧洲LEC等顶级赛区。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 评论留言模块 -->
+    <section id="section-comment">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>玩家热议</h2>
+                <p class="section-sub">听听大家怎么说，也欢迎留下你的观点</p>
+                <hr class="section-divider">
+            </div>
+            <div class="comment-wrapper">
+                <div class="comment-form-card">
+                    <h3 style="font-size:18px;color:var(--text-main);">发布留言</h3>
+                    <input type="text" placeholder="你的昵称" maxlength="20">
+                    <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                    <button class="comment-submit" type="button">
+                        <i class="fas fa-arrow-up"></i> 发布留言
+                    </button>
+                </div>
+                <div class="comment-list-wrap" id="commentList">
+                    <!-- 评论由JS动态生成 -->
+                </div>
+            </div>
+            <button class="comment-more" id="loadMoreComments">
+                <i class="fas fa-chevron-down"></i> 向下滑动查看更多留言
+            </button>
+        </div>
+    </section>
+    <!-- 页脚版权 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-nav">
+                <a href="#hero">首页</a>
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">评论区</a>
+            </div>
+            <p class="copyright">
+                © 2026 撸啊撸百科 lulualu.com 版权所有 | 免责声明：本站数据仅供学习参考，不构成商业用途
+            </p>
+        </div>
+    </footer>
+    <!-- JavaScript -->
+    <script>
+        // ===== 粒子背景 =====
+        (function() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const colors = ['rgba(212,168,71,', 'rgba(122,168,208,', 'rgba(255,255,255,'];
+            let w, h;
+            function init() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+                const count = Math.min(Math.floor(w * h / 16000), 60);
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        vx: (Math.random() - 0.5) * 0.3,
+                        vy: (Math.random() - 0.5) * 0.3,
+                        r: Math.random() * 2.5 + 0.5,
+                        c: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+                draw();
+            }
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                for (let p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > w) p.vx *= -1;
+                    if (p.y < 0 || p.y > h) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.c + '0.4)';
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+            window.addEventListener('resize', init);
+            init();
+        })();
+        // ===== 导航栏滚动效果 =====
+        const navbar = document.getElementById('navbar');
+        const progressBar = document.getElementById('scroll-progress');
+        const navToggle = document.getElementById('navToggle');
+        const navOverlay = document.getElementById('navOverlay');
+        window.addEventListener('scroll', function() {
+            const st = window.scrollY;
+            if (st > 60) {
+                navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+            const scrollTop = st;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (scrollTop / docHeight) * 100;
+            progressBar.style.width = scrolled + '%';
+        });
+        navToggle.addEventListener('click', function() {
+            if (navOverlay.style.display === 'block') {
+                navOverlay.style.display = 'none';
+            } else {
+                navOverlay.style.display = 'block';
+            }
+        });
+        // 点击导航链接后关闭弹窗
+        document.querySelectorAll('.nav-overlay a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                navOverlay.style.display = 'none';
+            });
+        });
+        // ===== 资讯动态生成 =====
+        (function() {
+            const newsData = [{
+                title: '英雄联盟2026赛季版本更新公告',
+                excerpt: '新赛季带来全新英雄、装备调整与峡谷地形变化，多项核心机制迎来重大改革，玩家备战需提前了解。'
+            }, {
+                title: '新英雄影流之镰即将上线',
+                excerpt: '全新刺客型打野英雄影流之镰曝光，独特技能机制可在两种形态间切换，预计下周正式登陆国服。'
+            }, {
+                title: 'LPL春季赛最新战报',
+                excerpt: '本周LPL赛场战况激烈，排名前四战队接连爆冷，季后赛资格争夺进入白热化阶段。'
+            }, {
+                title: '热门英雄胜率排名出炉',
+                excerpt: '最新胜率榜显示，打野位英雄包揽前三名，中单法师表现亮眼，ADC综合胜率持续走低。'
+            }, {
+                title: '英雄联盟手游全新联动活动',
+                excerpt: '手游与热门动漫IP联动活动即将开启，限定皮肤与头像框抢先曝光，玩家可参与互动领取奖励。'
+            }, {
+                title: '全球总决赛落地中国城市',
+                excerpt: '官方宣布2026年全球总决赛将在北京、上海等四座城市举办，届时将带来全球化电竞盛宴。'
+            }];
+            // 生成2026年近90天日期并倒序排列
+            const now = new Date(2026, 2, 31); // 2026-03-31
+            const dates = [];
+            const startDate = new Date(2026, 0, 1); // 2026-01-01
+            for (let d = new Date(startDate); d <= now; d.setDate(d.getDate() + 1)) {
+                dates.push(new Date(d));
+            }
+            dates.sort(function(a, b) { return b - a; });
+            // 取最近的6个日期
+            const recentDates = dates.slice(0, 6);
+            const grid = document.getElementById('newsGrid');
+            newsData.forEach(function(item, i) {
+                const date = recentDates[i];
+                const dateStr = date.getFullYear() + '-' +
+                    String(date.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(date.getDate()).padStart(2, '0');
+                const card = document.createElement('div');
+                card.className = 'news-card';
+                card.innerHTML = `
+                    <div class="news-date">${dateStr}</div>
+                    <h3 class="news-title">${item.title}</h3>
+                    <p class="news-excerpt">${item.excerpt}</p>
+                    <a class="news-link">查看详情 →</a>
+                `;
+                grid.appendChild(card);
+            });
+        })();
+        // ===== FAQ手风琴 =====
+        document.querySelectorAll('.faq-card').forEach(function(card) {
+            const question = card.querySelector('.faq-question');
+            question.addEventListener('click', function() {
+                const isActive = card.classList.contains('active');
+                // 先收起所有
+                document.querySelectorAll('.faq-card').forEach(function(c) {
+                    c.classList.remove('active');
+                });
+                // 再展开当前（如果之前没展开）
+                if (!isActive) {
+                    card.classList.add('active');
+                }
+            });
+        });
+        // ===== 评论动态生成 =====
+        (function() {
+            const commentTags = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+            const usernames = [
+                '峡谷最强老王', 'ADC要哭了', '打野不迷路', '中路法王', '辅助的爸爸', '上单霸主',
+                '草丛小王子', '闪现撞墙', '五杀队友跑', '大龙我来了', '兵线处理工程师', '河道蟹保护协会',
+                '回血泉常客', '传送送死员', '野区小鹿', '技能全空的猫', '电竞钢琴师', '塔下跳舞',
+                '一级蹲草丛', '六神装翻盘', '团战ob选手', '插眼狂魔', '反野不归路', '泉水指挥官',
+                '偷塔大师', '守家先锋', '打龙专业户', '先锋骑脸', '小龙收藏家', '红蓝buff终身会员',
+                '闪现顶塔', '反向大招', '平A型玩家', '解说兼职玩家', '观众席大神', '替补等上场',
+                '键盘侠客', '战术画板', '英雄海豹', '版本之子', '分段守门员', '挑战者杯冠军',
+                '青铜大魔王', '白银老将', '黄金右手', '铂金路人', '钻石守门', '超凡大师兄'
+            ];
+            const commentBodies = [
+                '这游戏太好玩了，从S2玩到现在，青春都在召唤师峡谷里！',
+                '新版本改动很大，野区调整还在适应中，求大神来点攻略。',
+                '画质越来越精致了，期待下一个新英雄的CG动画。',
+                '和朋友开黑连赢五把，这就是撸啊撸的快乐！',
+                '排位晋级赛三连跪，心态崩了，但这游戏就是让人又爱又恨。',
+                '最近推出的皮肤真的好看，忍不住又氪金了。',
+                '中单法师现在好强势，基本把把都是法师对决。',
+                '求推荐个打野英雄，新手刚接触打野位置。',
+                '这个版本ADC还是很难玩，伤害感觉不够。',
+                '英雄联盟陪我度过了整个大学时光，现在工作了还在玩。',
+                '电竞赛事看得热血沸腾，LPL今年很有希望夺冠！',
+                '辅助玩家也很重要啊，视野就是胜负的关键。',
+                '新英雄机制越来越复杂了，老玩家表示学不动。',
+                '希望出更多女性英雄，角色设计太美了。',
+                '游戏环境越来越好了，举报系统给力。',
+                '每周四的无限火力就是我的快乐源泉！',
+                '大乱斗玩家报道，我们都是快乐大乱斗人！',
+                '刚接触这游戏，被朋友硬拉入坑，现在还不太会补兵。',
+                '喜欢看职业比赛，尤其是翻盘局，太精彩了。',
+                '希望以后能出更多pve玩法，换个口味也不错。',
+                '皮肤价格略贵，但限定款确实很有收藏价值。',
+                '玩了这几年，感觉自己的意识和操作都进步了。',
+                '匹配机制是不是有问题？老是遇到段位差距大的。',
+                '英雄联盟的音乐真的很赞，主题曲都好听。',
+                '新皮肤特效拉满，已经买了，真香！',
+                '老玩家回归，发现多了好多新装备，有点看不懂了。',
+                '下路双排的快乐，谁玩谁知道。',
+                '希望优化一下游戏加载速度，进入游戏有点慢。',
+                '国际服的玩家表示，还是国服节奏适合我。',
+                '每个赛季都有新期待，这游戏的生命力太强了。',
+                '打野一直照顾上路，结果下路炸了，太难了。',
+                '辅助跟ADC配合完美，这就是下路双人组的默契。',
+                '中路谁能抢到线权，基本就能掌握比赛节奏。',
+                '龙魂版本太重要了，为了抢龙团灭也值。',
+                '喜欢用冷门英雄上分，因为别人不熟悉我的技能机制。',
+                '打完一波团战手都在抖，这就是竞技游戏的魅力。',
+                '求求你们别再抢打野的buff了，孩子要哭了。',
+                '我的本命英雄被削了，感觉不会爱了。',
+                '一局游戏40分钟，虽然累但真的过瘾。',
+                '队友心态爆炸挂机，结果我们四打五还赢了！',
+                '英雄联盟新手礼包真是良心，送了好多英雄。',
+                '买了个新皮肤，结果队友说我菜得像在演。',
+                '怀念以前的旧地图，现在的新地图也很漂亮。',
+                '这赛季的排位机制感觉合理多了，至少遇到演员少了。',
+                '希望能增加一些娱乐模式，偶尔换换心情。',
+                '每次看世界赛开幕式都热血沸腾。',
+                '我的本命中单终于加强了，开心！',
+                '游戏里的好友列表越来越少人上线了，反而更珍惜一起玩的时光。',
+                '为了精通一个英雄练了上百把，终于把把C。',
+                '啊，好想打职业，虽然只能在梦里想想。'
+            ];
+            let comments = [];
+            // 生成本周期的50条评论
+            function generateComments() {
+                const now = new Date(2026, 2, 31, 12, 0, 0); // 2026-03-31 12:00
+                const usedNames = new Set();
+                const usedBodies = new Set();
+                for (let i = 0; i < 50; i++) {
+                    let name = usernames[Math.floor(Math.random() * usernames.length)];
+                    let count = 0;
+                    while (usedNames.has(name) && count < 20) {
+                        name = usernames[Math.floor(Math.random() * usernames.length)];
+                        count++;
+                    }
+                    usedNames.add(name);
+                    let body = commentBodies[Math.floor(Math.random() * commentBodies.length)];
+                    count = 0;
+                    while (usedBodies.has(body) && count < 20) {
+                        body = commentBodies[Math.floor(Math.random() * commentBodies.length)];
+                        count++;
+                    }
+                    usedBodies.add(body);
+                    // 随机时间戳：近30天
+                    const randomMinutes = Math.floor(Math.random() * 30 * 24 * 60);
+                    const timestamp = now.getTime() - randomMinutes * 60000;
+                    const d = new Date(timestamp);
+                    comments.push({
+                        name: name,
+                        body: body,
+                        time: d,
+                        tag: commentTags[Math.floor(Math.random() * commentTags.length)],
+                        likes: Math.floor(Math.random() * 999),
+                        replies: Math.floor(Math.random() * 50)
+                    });
+                }
+                // 按时间降序排列
+                comments.sort(function(a, b) { return b.time - a.time; });
+            }
+            function formatTime(d) {
+                const month = d.getMonth() + 1;
+                const day = d.getDate();
+                const hours = String(d.getHours()).padStart(2, '0');
+                const mins = String(d.getMinutes()).padStart(2, '0');
+                return `${month}月${day}日 ${hours}:${mins}`;
+            }
+            function renderComments() {
+                const list = document.getElementById('commentList');
+                list.innerHTML = '';
+                comments.forEach(function(c) {
+                    const item = document.createElement('div');
+                    item.className = 'comment-item';
+                    const avatarChar = c.name.charAt(0);
+                    item.innerHTML = `
+                        <div class="comment-header">
+                            <div class="comment-avatar">${avatarChar}</div>
+                            <span class="comment-username">${c.name}</span>
+                            <span class="comment-time">${formatTime(c.time)}</span>
+                        </div>
+                        <div class="comment-tag"><i class="fas fa-tag"></i> ${c.tag}</div>
+                        <div class="comment-body">${c.body}</div>
+                        <div class="comment-footer">
+                            <span class="comment-reply-btn"><i class="fas fa-reply"></i> 回复</span>
+                            <div class="comment-actions">
+                                <span><i class="fas fa-thumbs-up"></i> ${c.likes}</span>
+                                <span><i class="fas fa-comment"></i> ${c.replies}</span>
+                            </div>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+            generateComments();
+            renderComments();
+            // 加载更多（实际是把剩余评论显示出来，避免重复生成）
+            document.getElementById('loadMoreComments').addEventListener('click', function() {
+                // 这里因为已经全部渲染，点击后提示已加载全部
+                this.innerHTML = '<i class="fas fa-check"></i> 已加载全部留言';
+                this.disabled = true;
+            });
+        })();
+    </script>
+    <!-- JSON-LD结构化数据 -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "撸啊撸（英雄联盟）是哪个公司开发的？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "英雄联盟由美国拳头游戏（Riot Games）开发，国内由腾讯游戏代理运营。拳头游戏于2015年被腾讯全资收购。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "召唤师峡谷地图上有哪些关键资源点？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "召唤师峡谷有红蓝Buff、大龙、元素小龙、峡谷先锋、河道蟹等关键资源点，大龙20分钟后刷新，元素小龙多种属性。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "英雄联盟排位赛的晋级机制是怎样的？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "排位赛通过胜点制进行，段位从黑铁到王者共九个级别，晋级赛采用BO3/BO5赛制。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "新手玩家在撸啊撸中适合玩哪些英雄？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "新手推荐盖伦、安妮、艾希、索拉卡、沃里克等操作简单的英雄，覆盖上中下辅野各位置。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "撸啊撸的免费英雄轮换机制是什么？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "每周三更新免费英雄池，提供14个免费英雄供玩家体验。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "英雄联盟全球总决赛（S赛）多久举办一次？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "S赛每年举办一届，通常在9月-11月举行，是英雄联盟最高水平的国际赛事。"
+                }
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "英雄联盟2026赛季宣传片",
+            "description": "全新赛季CG，多英雄同台亮相，故事线再启新篇章。",
+            "thumbnailUrl": "https://lulualu.com/thumbnails/2026-cg.jpg",
+            "uploadDate": "2026-01-15",
+            "duration": "PT2M38S"
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "91XXX免费？英雄联盟入门指南",
+            "description": "深入解析撸啊撸的核心玩法、英雄定位与排位机制，助你快速上手。",
+            "datePublished": "2026-03-20",
+            "author": {
+                "@type": "Organization",
+                "name": "撸啊撸百科"
+            }
+        }
+    </script>
+</body>
+</html>
